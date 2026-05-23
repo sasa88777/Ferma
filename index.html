@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>XSD Hristodolars Miner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0f1e 0%, #0d1b2a 100%);
+            min-height: 100vh;
+            padding: 20px;
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* Хедер */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #f7931a, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Блок майнинга */
+        .mining-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(247, 147, 26, 0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+
+        .balance {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 8px rgba(255,215,0,0.4);
+            font-family: monospace;
+        }
+
+        .mining-speed {
+            background: #1e2a3a;
+            border-radius: 40px;
+            padding: 12px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .speed-value {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #f7931a;
+        }
+
+        .mine-btn {
+            background: linear-gradient(135deg, #f7931a, #ffb347);
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #0a0f1e;
+            margin-top: 12px;
+            transition: 0.1s linear;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b45f06;
+        }
+
+        .mine-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 3px 0 #b45f06;
+        }
+
+        /* Ускорители */
+        .upgrade-card {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border: 1px solid #2c3e44;
+        }
+
+        .upgrade-item {
+            background: #0f212e;
+            border-radius: 20px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .upgrade-info {
+            flex: 2;
+        }
+
+        .upgrade-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .upgrade-desc {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .upgrade-price {
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .btn-buy {
+            background: #2c5a2e;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .btn-buy:active { transform: scale(0.96); }
+
+        .code-input {
+            background: #0a0f1e;
+            border: 1px solid #f7931a;
+            border-radius: 40px;
+            padding: 12px 18px;
+            width: 100%;
+            color: #ffd700;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+
+        .contact {
+            background: #00000055;
+            border-radius: 28px;
+            padding: 16px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        .contact a {
+            color: #f7931a;
+            text-decoration: none;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #0f1a24;
+            border-radius: 32px;
+            padding: 24px;
+            max-width: 90%;
+            width: 360px;
+            border-top: 4px solid #f7931a;
+        }
+        .modal-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .real-calc {
+            background: #00000044;
+            border-radius: 20px;
+            padding: 12px;
+            font-family: monospace;
+            font-size: 0.8rem;
+            margin: 15px 0;
+        }
+        button {
+            background: #f7931a;
+            border: none;
+            padding: 10px;
+            border-radius: 40px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>⚡ XSD MINER ⚡</h1>
+        <p>Hristodolars • Proof of Work</p>
+    </div>
+
+    <div class="mining-card">
+        <div style="font-size:0.9rem;">💰 Баланс XSD</div>
+        <div class="balance" id="xsdBalance">0</div>
+        <div class="mining-speed">
+            <span>⛏️ Скорость майнинга:</span>
+            <span class="speed-value" id="miningSpeed">1.00</span>
+            <span>XSD/сек</span>
+        </div>
+        <button class="mine-btn" id="mineBtn">💎 МАЙНИНГ 💎</button>
+        <div style="font-size:0.7rem; margin-top: 12px;" id="hashRateDisplay">⚙️ Хешрейт: 1 H/s</div>
+    </div>
+
+    <!-- Ускорители -->
+    <div class="upgrade-card">
+        <h3 style="margin-bottom: 12px;">⚡ УСКОРИТЕЛИ ⚡</h3>
+        
+        <div class="upgrade-item">
+            <div class="upgrade-info">
+                <div class="upgrade-title">🟢 Базовый ускоритель</div>
+                <div class="upgrade-desc">+5 XSD/сек | 500 ₽</div>
+            </div>
+            <div class="upgrade-price">500₽</div>
+            <button class="btn-buy" onclick="showPaymentModal('base', 500, 'BOOST500')">Купить</button>
+        </div>
+
+        <div class="upgrade-item">
+            <div class="upgrade-info">
+                <div class="upgrade-title">🔵 Промышленный модуль</div>
+                <div class="upgrade-desc">+15 XSD/сек | 1000 ₽</div>
+            </div>
+            <div class="upgrade-price">1000₽</div>
+            <button class="btn-buy" onclick="showPaymentModal('industrial', 1000, 'INDUSTRY1K')">Купить</button>
+        </div>
+
+        <div class="upgrade-item">
+            <div class="upgrade-info">
+                <div class="upgrade-title">🔥 Квантовый райдер</div>
+                <div class="upgrade-desc">+50 XSD/сек + бонус 5000 XSD | 3000 ₽</div>
+            </div>
+            <div class="upgrade-price">3000₽</div>
+            <button class="btn-buy" onclick="showPaymentModal('quantum', 3000, 'QUANTUM3K')">Купить</button>
+        </div>
+
+        <div style="margin-top: 16px;">
+            <input type="text" id="promoCodeInput" class="code-input" placeholder="Введите код активации">
+            <button id="activateCodeBtn" style="background: #2c5a2e;">🔓 Активировать ускоритель</button>
+        </div>
+    </div>
+
+    <!-- Контакт -->
+    <div class="contact">
+        📞 Связь после оплаты: <strong>8 960 947 15 79</strong><br>
+        ✈️ Telegram: <a href="https://t.me/gameshristodolars" target="_blank">@gameshristodolars</a><br>
+        💡 После оплаты вы получите код активации для ускорителя!
+    </div>
+</div>
+
+<!-- Модальное окно оплаты -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header" id="modalTitle">Оплата</div>
+        <div id="modalBodyText"></div>
+        <div class="real-calc" id="calcDetails"></div>
+        <input type="text" id="realCodeInput" placeholder="Введите код с карты / чек" style="width:100%; padding:10px; margin:10px 0; border-radius:40px; border:none;">
+        <button id="confirmPaymentBtn">✅ Подтвердить оплату</button>
+        <button onclick="closeModal()" style="background:#333; margin-top:8px;">Отмена</button>
+    </div>
+</div>
+
+<script>
+    // --- Игровое состояние ---
+    let xsd = localStorage.getItem('xsd') ? parseFloat(localStorage.getItem('xsd')) : 0;
+    let baseSpeed = localStorage.getItem('baseSpeed') ? parseFloat(localStorage.getItem('baseSpeed')) : 1.0; // XSD в секунду
+    let activeUpgrades = JSON.parse(localStorage.getItem('activeUpgrades')) || {
+        base: false,
+        industrial: false,
+        quantum: false
+    };
+
+    // Применяем скорость в зависимости от купленных ускорителей
+    function calcTotalSpeed() {
+        let speed = 1.0;
+        if (activeUpgrades.base) speed += 5;
+        if (activeUpgrades.industrial) speed += 15;
+        if (activeUpgrades.quantum) speed += 50;
+        return speed;
+    }
+
+    function updateUI() {
+        document.getElementById('xsdBalance').innerText = Math.floor(xsd).toLocaleString('ru-RU');
+        let currentSpeed = calcTotalSpeed();
+        document.getElementById('miningSpeed').innerText = currentSpeed.toFixed(2);
+        document.getElementById('hashRateDisplay').innerHTML = `⚙️ Хешрейт: ${currentSpeed} H/s | Активно: ${activeUpgrades.base ? '🟢' : '⚫'} ${activeUpgrades.industrial ? '🔵' : '⚫'} ${activeUpgrades.quantum ? '🔥' : '⚫'}`;
+        localStorage.setItem('xsd', xsd);
+        localStorage.setItem('baseSpeed', baseSpeed);
+        localStorage.setItem('activeUpgrades', JSON.stringify(activeUpgrades));
+    }
+
+    // Майнинг по кнопке (даёт мгновенный профит эквивалентно 0.5 секунды скорости)
+    function mineClick() {
+        let speed = calcTotalSpeed();
+        let gain = speed * 0.5;
+        xsd += gain;
+        updateUI();
+        // Эффект нажатия
+        let btn = document.getElementById('mineBtn');
+        btn.style.transform = 'scale(0.97)';
+        setTimeout(() => btn.style.transform = '', 100);
+    }
+
+    // Автоматический майнинг каждую секунду
+    setInterval(() => {
+        let speed = calcTotalSpeed();
+        if (speed > 0) {
+            xsd += speed;
+            updateUI();
+        }
+    }, 1000);
+
+    // --- Система покупки ускорителей с реальными кодами---
+    let pendingUpgrade = null;
+    let pendingPrice = 0;
+    let pendingCodeKey = '';
+
+    function showPaymentModal(upgradeId, priceRub, expectedCode) {
+        pendingUpgrade = upgradeId;
+        pendingPrice = priceRub;
+        pendingCodeKey = expectedCode;
+
+        let titleText = '';
+        let bonusText = '';
+        if (upgradeId === 'base') { titleText = 'Базовый ускоритель +5 XSD/сек'; bonusText = 'После активации скорость увеличится на 5 XSD/c.'; }
+        else if (upgradeId === 'industrial') { titleText = 'Промышленный модуль +15 XSD/сек'; bonusText = 'Скорость +15 XSD/c, пассивный бонус.'; }
+        else { titleText = 'Квантовый райдер +50 XSD/сек + 5000 XSD'; bonusText = 'Мощнейший апгрейд! +50 XSD/c и моментальный бонус 5000 XSD.'; }
+
+        document.getElementById('modalTitle').innerHTML = `💎 ${titleText}`;
+        document.getElementById('modalBodyText').innerHTML = `💰 Стоимость: ${priceRub} ₽<br>📌 Код для активации: <strong>${expectedCode}</strong><br><br>✨ ${bonusText}<br><span style="font-size:0.7rem;">Оплатите на номер <strong>8 960 947 15 79</strong> (Сбер/Т-Банк) и введите полученный код из Telegram в поле ниже.</span>`;
+        
+        // Симуляция реального расчёта
+        let currentSpeed = calcTotalSpeed();
+        let futureSpeed = currentSpeed + (upgradeId === 'base' ? 5 : (upgradeId === 'industrial' ? 15 : 50));
+        document.getElementById('calcDetails').innerHTML = `📊 РАСЧЁТ: Сейчас вы добываете ≈ ${Math.floor(currentSpeed * 3600)} XSD/час. После апгрейда → ≈ ${Math.floor(futureSpeed * 3600)} XSD/час.`;
+        
+        document.getElementById('paymentModal').style.display = 'flex';
+        document.getElementById('realCodeInput').value = '';
+    }
+
+    function confirmPayment() {
+        if (!pendingUpgrade) return;
+        let userCode = document.getElementById('realCodeInput').value.trim().toUpperCase();
+        let expected = pendingCodeKey;
+        
+        // Проверка: юзер должен ввести тот самый код, который выдан после оплаты (для теста можно прямо сейчас ввести BASE500 / INDUSTRY1K / QUANTUM3K)
+        if (userCode === expected) {
+            // Активируем апгрейд
+            if (pendingUpgrade === 'base' && !activeUpgrades.base) {
+                activeUpgrades.base = true;
+                alert('✅ Базовый ускоритель активирован! +5 XSD/сек');
+            } 
+            else if (pendingUpgrade === 'industrial' && !activeUpgrades.industrial) {
+                activeUpgrades.industrial = true;
+                alert('✅ Промышленный модуль активирован! +15 XSD/сек');
+            }
+            else if (pendingUpgrade === 'quantum' && !activeUpgrades.quantum) {
+                activeUpgrades.quantum = true;
+                xsd += 5000;   // бонус XSD
+                alert('🔥 Квантовый райдер активирован! +50 XSD/сек и +5000 XSD бонусом!');
+            }
+            else {
+                alert('⚠️ Этот ускоритель уже был активирован ранее!');
+                closeModal();
+                return;
+            }
+            localStorage.setItem('activeUpgrades', JSON.stringify(activeUpgrades));
+            updateUI();
+            closeModal();
+        } else {
+            alert('❌ Неверный код активации. Убедитесь, что вы оплатили и получили правильный код в Telegram.');
+        }
+    }
+
+    function closeModal() {
+        document.getElementById('paymentModal').style.display = 'none';
+        pendingUpgrade = null;
+    }
+
+    // Обработка ввода общего кода (для тех, кто получил промокод)
+    function activateCommonCode() {
+        let code = document.getElementById('promoCodeInput').value.trim().toUpperCase();
+        if (code === 'BOOST500') {
+            if (!activeUpgrades.base) { activeUpgrades.base = true; alert('Базовый ускоритель +5 XSD/сек активирован!'); updateUI(); }
+            else alert('Уже есть этот ускоритель');
+        }
+        else if (code === 'INDUSTRY1K') {
+            if (!activeUpgrades.industrial) { activeUpgrades.industrial = true; alert('Промышленный модуль +15 XSD/сек активирован!'); updateUI(); }
+            else alert('Уже есть');
+        }
+        else if (code === 'QUANTUM3K') {
+            if (!activeUpgrades.quantum) { 
+                activeUpgrades.quantum = true; 
+                xsd += 5000;
+                alert('Квантовый райдер активирован! +50 XSD/сек и +5000 XSD бонус!');
+                updateUI(); 
+            } else alert('Уже есть');
+        }
+        else {
+            alert('Неизвестный код. Приобретите код у автора в Telegram.');
+        }
+        document.getElementById('promoCodeInput').value = '';
+    }
+
+    // Инициализация
+    document.getElementById('mineBtn').addEventListener('click', mineClick);
+    document.getElementById('confirmPaymentBtn').addEventListener('click', confirmPayment);
+    document.getElementById('activateCodeBtn').addEventListener('click', activateCommonCode);
+    
+    updateUI();
+    
+    // При первом запуске покажем, что всё работает
+    if (!localStorage.getItem('greeting')) {
+        setTimeout(() => {
+            alert('⚡ ДОБРО ПОЖАЛОВАТЬ В XSD MINER ⚡\nМайни настоящие Христодолары! Покупай ускорители за рубли — увеличивай скорость добычи.\nСвязь: 8 960 947 15 79');
+            localStorage.setItem('greeting', 'shown');
+        }, 500);
+    }
+</script>
+</body>
+</html>
